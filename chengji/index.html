@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex">
+<title>國文刷題：五大類答對率變化（第 1～27 週）</title>
+<meta name="description" content="蔡孟成、蔡孟甫在國文刷題網站第 1～27 週的答對率，分文言閱讀、白話閱讀、形音義、語文常識、寫作手法與詞語運用五大類。">
+<meta property="og:title" content="國文刷題：五大類答對率變化（第 1～27 週）">
+<meta property="og:description" content="蔡孟成、蔡孟甫在五大類題型的答對率，從入門到錯題重練的變化。">
+<meta property="og:type" content="website">
+<style>
+:root {
+  color-scheme: light dark;
+  --surface-0: #f6f6f4;
+  --surface-1: #ffffff;
+  --text-primary: #191919;
+  --text-secondary: #5c5c5c;
+  --grid: #e6e6e6;
+  --axis: #bdbdbd;
+  --s1: #257de0; --s2: #f47230; --s3: #00b894; --s4: #f2a600; --s5: #ee7fac;
+  --target: 24px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --surface-0: #111111; --surface-1: #1c1c1c;
+    --text-primary: #efefef; --text-secondary: #a8a8a8;
+    --grid: #2e2e2e; --axis: #5a5a5a;
+    --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #d28e05; --s5: #e24d8b;
+  }
+}
+@media (pointer: coarse) { :root { --target: 44px; } }
+* { box-sizing: border-box; }
+html { background: var(--surface-0); }
+body { margin: 0; background: var(--surface-0); color: var(--text-primary); overflow-wrap: break-word;
+  font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif; line-height: 1.6; }
+.wrap { max-width: 68rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+h1 { font-size: clamp(1.35rem, 1.1rem + 1.2vw, 1.75rem); line-height: 1.35; margin: 0 0 .4rem; text-wrap: balance; }
+h3 { margin: 0 0 .25rem; font-size: 1.15rem; text-wrap: balance; }
+p { text-wrap: pretty; }
+.sub { color: var(--text-secondary); font-size: 1rem; margin: 0 0 .25rem; }
+.asof { color: var(--text-secondary); font-size: .875rem; margin: 0 0 1.1rem; }
+.tabs { display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: .9rem; }
+.tabs button { font: inherit; font-size: 1.05rem; padding: .45rem 1.1rem; border-radius: 999px; cursor: pointer;
+  min-block-size: var(--target); border: 1px solid var(--axis); background: var(--surface-1); color: var(--text-primary); }
+.tabs button[aria-pressed="true"] { background: var(--text-primary); color: var(--surface-1); border-color: var(--text-primary); font-weight: 600; }
+.tabs button:focus-visible, .legend button:focus-visible, summary:focus-visible, .tbl:focus-visible { outline: 2px solid var(--s1); outline-offset: 2px; }
+.card { background: var(--surface-1); border-radius: 14px; padding: 1rem 1rem .6rem; box-shadow: 0 1px 3px rgba(0,0,0,.07); min-inline-size: 0; }
+.legend { display: flex; flex-wrap: wrap; gap: 0 .9rem; margin: 0 0 .2rem; font-size: .95rem; }
+.legend button { font: inherit; display: inline-flex; align-items: center; gap: .45rem; background: none; border: 0;
+  color: var(--text-primary); cursor: pointer; padding: .15rem .1rem; border-radius: 6px; min-block-size: var(--target); }
+.legend button[aria-pressed="false"] { opacity: .35; text-decoration: line-through; }
+.sw { inline-size: 18px; block-size: 3px; border-radius: 2px; display: inline-block; flex: none; }
+.key { display: flex; flex-wrap: wrap; gap: .2rem 1.1rem; font-size: .85rem; color: var(--text-secondary); margin: 0 0 .9rem; }
+.key span { display: inline-flex; align-items: center; gap: .35rem; }
+.chart { position: relative; }
+svg { display: block; inline-size: 100%; block-size: auto; overflow: visible; }
+svg text { font-family: inherit; }
+.tip { position: absolute; pointer-events: none; background: var(--surface-1); color: var(--text-primary);
+  border: 1px solid var(--axis); border-radius: 8px; padding: .5rem .65rem; font-size: .875rem; line-height: 1.55;
+  box-shadow: 0 4px 14px rgba(0,0,0,.15); max-inline-size: min(20rem, 100%); display: none; z-index: 2; }
+.tip b { font-size: .95rem; }
+.weeks { font-size: .8rem; color: var(--text-secondary); margin: .1rem 0 0; }
+.tip.below { position: static; max-inline-size: none; margin-top: .4rem; box-shadow: none; }
+.tip .row { display: flex; align-items: baseline; gap: .4rem; }
+.tip .row .sw { transform: translateY(-3px); }
+.total { color: var(--text-secondary); font-size: .9rem; margin: .3rem 0 0; }
+.grid5 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 27rem), 1fr)); gap: .9rem; }
+.notes { color: var(--text-secondary); font-size: .9rem; margin-top: 1.2rem; }
+.notes h2 { font-size: 1rem; color: var(--text-primary); margin: 0 0 .3rem; }
+.notes ul { margin: 0; padding-inline-start: 1.2rem; }
+.notes li { margin: .15rem 0; text-wrap: pretty; }
+details { margin-top: .6rem; }
+summary { cursor: pointer; font-size: .95rem; color: var(--text-secondary); min-block-size: var(--target); display: flex; align-items: center; }
+.tbl { overflow-x: auto; margin-top: .3rem; max-inline-size: 100%; }
+table { border-collapse: separate; border-spacing: 0; font-size: .875rem; inline-size: 100%; background: var(--surface-1); }
+th, td { border-bottom: 1px solid var(--grid); padding: .4rem .3rem; text-align: center; white-space: nowrap; }
+thead th { background: var(--surface-0); font-weight: 600; vertical-align: bottom; }
+thead th small { font-weight: 400; color: var(--text-secondary); }
+tbody th { text-align: start; font-weight: 600; position: sticky; inset-inline-start: 0; background: var(--surface-1); white-space: normal; min-inline-size: 5.2em; padding-inline-start: .4rem; }
+thead th:first-child { position: sticky; inset-inline-start: 0; z-index: 1; text-align: start; }
+td small { color: var(--text-secondary); }
+@media (max-width: 30rem) { table { font-size: .8rem; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>國文刷題：五大類答對率變化</h1>
+  <p class="sub">蔡孟成、蔡孟甫在國文刷題網站第 1～27 週的答對率，只算每一題<strong>第一次作答</strong>的結果。
+    橫軸是刷題的五個階段：前四段越往右題目越難；最後的「錯題重練」是把以前錯過的題目和它的變化題再做一次。</p>
+  <p class="asof">資料截至 2026 年 12 月 18 日（第 27 週）</p>
+  <div class="tabs" role="group" aria-label="選擇要看的內容" id="tabs"></div>
+  <div id="view"></div>
+  <section class="notes" aria-labelledby="notes-h">
+    <h2 id="notes-h">怎麼看這張圖</h2>
+    <ul id="notes"></ul>
+  </section>
+</main>
+<script>
+const D = {"stages": [["入門", "1–5"], ["基礎", "6–10"], ["進階", "11–17"], ["挑戰", "18–22"], ["錯題重練", "23–27"]], "cats": ["文言閱讀", "白話閱讀", "形音義", "語文常識", "寫作手法與詞語運用"], "students": {"蔡孟成": {"文言閱讀": [{"a": 14, "n": 17, "est": true, "missing": [1]}, {"a": 19, "n": 22, "est": true, "missing": []}, {"a": 37, "n": 46, "est": false, "missing": []}, {"a": 15, "n": 22, "est": false, "missing": []}, {"a": 42, "n": 54, "est": false, "missing": []}], "白話閱讀": [{"a": 51, "n": 62, "est": true, "missing": [1]}, {"a": 64, "n": 76, "est": true, "missing": []}, {"a": 87, "n": 121, "est": false, "missing": []}, {"a": 51, "n": 76, "est": false, "missing": []}, {"a": 144, "n": 166, "est": false, "missing": []}], "形音義": [{"a": 11, "n": 31, "est": true, "missing": [1]}, {"a": 14, "n": 39, "est": true, "missing": []}, {"a": 21, "n": 48, "est": false, "missing": []}, {"a": 13, "n": 38, "est": false, "missing": []}, {"a": 74, "n": 164, "est": false, "missing": []}], "語文常識": [{"a": 1, "n": 2, "est": true, "missing": [1]}, {"a": 1, "n": 3, "est": true, "missing": []}, {"a": 4, "n": 7, "est": false, "missing": []}, {"a": 2, "n": 2, "est": false, "missing": []}, {"a": 26, "n": 34, "est": false, "missing": []}], "寫作手法與詞語運用": [{"a": 32, "n": 46, "est": true, "missing": [1]}, {"a": 49, "n": 59, "est": true, "missing": []}, {"a": 48, "n": 69, "est": false, "missing": []}, {"a": 43, "n": 58, "est": false, "missing": []}, {"a": 126, "n": 159, "est": false, "missing": []}], "全部": [{"a": 109, "n": 158, "est": true, "missing": [1]}, {"a": 147, "n": 199, "est": true, "missing": []}, {"a": 197, "n": 291, "est": false, "missing": []}, {"a": 124, "n": 196, "est": false, "missing": []}, {"a": 412, "n": 577, "est": false, "missing": []}]}, "蔡孟甫": {"文言閱讀": [{"a": 11, "n": 22, "est": true, "missing": []}, {"a": 14, "n": 21, "est": false, "missing": []}, {"a": 38, "n": 44, "est": false, "missing": []}, {"a": 9, "n": 22, "est": false, "missing": []}, {"a": 44, "n": 54, "est": false, "missing": []}], "白話閱讀": [{"a": 52, "n": 75, "est": true, "missing": []}, {"a": 48, "n": 73, "est": false, "missing": []}, {"a": 79, "n": 114, "est": false, "missing": []}, {"a": 55, "n": 75, "est": false, "missing": []}, {"a": 129, "n": 166, "est": false, "missing": []}], "形音義": [{"a": 18, "n": 39, "est": true, "missing": []}, {"a": 13, "n": 36, "est": false, "missing": []}, {"a": 26, "n": 48, "est": false, "missing": []}, {"a": 23, "n": 37, "est": false, "missing": []}, {"a": 119, "n": 164, "est": false, "missing": []}], "語文常識": [{"a": 1, "n": 3, "est": true, "missing": []}, {"a": 2, "n": 3, "est": false, "missing": []}, {"a": 3, "n": 6, "est": false, "missing": []}, {"a": 1, "n": 2, "est": false, "missing": []}, {"a": 31, "n": 34, "est": false, "missing": []}], "寫作手法與詞語運用": [{"a": 42, "n": 59, "est": true, "missing": []}, {"a": 31, "n": 57, "est": false, "missing": []}, {"a": 48, "n": 68, "est": false, "missing": []}, {"a": 37, "n": 55, "est": false, "missing": []}, {"a": 121, "n": 159, "est": false, "missing": []}], "全部": [{"a": 124, "n": 198, "est": true, "missing": []}, {"a": 108, "n": 190, "est": false, "missing": []}, {"a": 194, "n": 280, "est": false, "missing": []}, {"a": 125, "n": 191, "est": false, "missing": []}, {"a": 444, "n": 577, "est": false, "missing": []}]}}};
+const COLORS = ["var(--s1)", "var(--s2)", "var(--s3)", "var(--s4)", "var(--s5)"];
+const SHORT = { "文言閱讀": "文言", "白話閱讀": "白話", "形音義": "形音義", "語文常識": "常識", "寫作手法與詞語運用": "寫作詞語" };
+const NAMES = Object.keys(D.students);
+const VIEWS = [...NAMES, "兩人對照"];
+const MIN_N = 10;
+let mode = NAMES[0];
+const hidden = new Set();
+const pct = p => p.n > 0 ? Math.round(100 * p.a / p.n) : null;
+const small = p => p.n > 0 && p.n < MIN_N;
+const svgNS = "http://www.w3.org/2000/svg";
+function el(tag, attrs, parent) {
+  const e = document.createElementNS(svgNS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e); return e;
+}
+// 字寬估計：中文 1em、英數 0.6em（用來留線尾標籤的空間）
+const textW = (s, f) => [...s].reduce((w, ch) => w + (ch.charCodeAt(0) < 256 ? 0.6 : 1) * f, 0);
+// 跟著使用者的字體大小設定放大（1rem 相對 16px 的倍數）
+const scale = () => (parseFloat(getComputedStyle(document.documentElement).fontSize) || 16) / 16;
+function hideTips() {
+  document.querySelectorAll(".tip").forEach(t => t.style.display = "none");
+  document.querySelectorAll(".cross").forEach(c => c.setAttribute("visibility", "hidden"));
+}
+
+// 一張折線圖：series = [{name, label, color, hidden, pts:[{a,n,est}]}]
+// SVG 以容器實際寬度繪製（1 單位＝1 CSS px），手機上字不會被縮小。
+function lineChart(container, series, opts) {
+  const wrap = document.createElement("div"); wrap.className = "chart"; container.appendChild(wrap);
+  const k = scale();
+  const W = Math.max(260, Math.round(wrap.clientWidth));
+  const narrow = W < 560 * k;
+  const F = { axis: 12 * k, stage: (narrow ? 13 : 15) * k, week: (narrow ? 11 : 12) * k, end: (narrow ? 13 : 15) * k };
+  const H = Math.round(opts.compact ? (narrow ? 250 : 300) * k : (narrow ? 330 : 430) * k);
+  const endText = s => (narrow && s.label ? s.label : s.name);
+  const live = series.filter(s => !s.hidden);
+  const maxLab = Math.max(0, ...live.map(s => textW(endText(s) + " 100%", F.end)));
+  const m = { t: 14 * k, r: maxLab + 26, b: 50 * k, l: 40 * k };
+  const iw = W - m.l - m.r, ih = H - m.t - m.b;
+  const N = D.stages.length;
+  const x = i => m.l + iw * (i / (N - 1));
+  const y = v => m.t + ih * (1 - v / 100);
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: "img", "aria-label": opts.aria });
+  wrap.appendChild(svg);
+  for (let v = 0; v <= 100; v += 20) {
+    el("line", { x1: m.l, x2: m.l + iw + 8, y1: y(v), y2: y(v), stroke: "var(--grid)", "stroke-width": 1 }, svg);
+    el("text", { x: m.l - 7, y: y(v) + F.axis * 0.35, "text-anchor": "end", "font-size": F.axis, fill: "var(--text-secondary)" }, svg).textContent = v + "%";
+  }
+  D.stages.forEach((s, i) => {
+    // 手機：階段名太長就拆兩行（錯題／重練），週次改寫在圖下方，避免擠在一起
+    const lines = narrow && s[0].length > 2 ? [s[0].slice(0, 2), s[0].slice(2)] : [s[0]];
+    lines.forEach((t, j) => el("text", { x: x(i), y: H - m.b + F.stage + 8 + j * F.stage * 1.15, "text-anchor": "middle", "font-size": F.stage, fill: "var(--text-primary)" }, svg).textContent = t);
+    if (!narrow) el("text", { x: x(i), y: H - m.b + F.stage + F.week + 14, "text-anchor": "middle", "font-size": F.week, fill: "var(--text-secondary)" }, svg).textContent = s[1] + " 週";
+  });
+  if (narrow) wrap.insertAdjacentHTML("beforeend", `<p class="weeks">週次：${D.stages.map(s => `<span style="white-space:nowrap">${s[0]} ${s[1]}</span>`).join("、")}</p>`);
+  const cross = el("line", { class: "cross", y1: m.t, y2: m.t + ih, stroke: "var(--axis)", "stroke-width": 1, "stroke-dasharray": "3 3", visibility: "hidden" }, svg);
+  const ends = [];
+  live.forEach(s => {
+    const g = el("g", {}, svg);
+    // 相鄰兩點都有資料才連線；任一端題數少於 MIN_N 就畫虛線
+    for (let i = 0; i + 1 < s.pts.length; i++) {
+      const p = s.pts[i], q = s.pts[i + 1], v = pct(p), u = pct(q);
+      if (v === null || u === null) continue;
+      const dashed = small(p) || small(q);
+      el("line", { x1: x(i), y1: y(v), x2: x(i + 1), y2: y(u), stroke: s.color, "stroke-width": 2.5, "stroke-linecap": "round",
+        "stroke-dasharray": dashed ? "2 6" : "none", opacity: dashed ? 0.75 : 1 }, g);
+    }
+    s.pts.forEach((p, i) => {
+      const v = pct(p); if (v === null) return;
+      el("circle", { cx: x(i), cy: y(v), r: small(p) ? 4 : 5.5, fill: p.est ? "var(--surface-1)" : s.color,
+        stroke: p.est ? s.color : "var(--surface-1)", "stroke-width": p.est ? 2.5 : 2 }, g);
+    });
+    let last = -1; s.pts.forEach((p, i) => { if (pct(p) !== null) last = i; });
+    if (last >= 0) ends.push({ text: endText(s) + " " + pct(s.pts[last]) + "%", color: s.color, x: x(last), y: y(pct(s.pts[last])) });
+  });
+  // 線尾直接標名稱；由上而下排開避免重疊
+  const gap = F.end * 1.3;
+  ends.sort((a, b) => a.y - b.y);
+  let prev = -Infinity;
+  ends.forEach(e => { e.ly = Math.max(e.y, prev + gap); prev = e.ly; });
+  const over = ends.length ? ends[ends.length - 1].ly - (m.t + ih) : 0;
+  if (over > 0) ends.forEach(e => e.ly -= over);
+  ends.forEach(e => {
+    el("line", { x1: e.x + 8, x2: e.x + 15, y1: e.y, y2: e.ly, stroke: e.color, "stroke-width": 1.5 }, svg);
+    el("text", { x: e.x + 18, y: e.ly + F.end * 0.35, "font-size": F.end, fill: "var(--text-primary)" }, svg).textContent = e.text;
+  });
+  // 滑鼠移過或手指點一下：每個階段一個大感應區
+  const tip = document.createElement("div"); tip.className = "tip"; tip.setAttribute("role", "status"); wrap.appendChild(tip);
+  const half = iw / (N - 1) / 2;
+  D.stages.forEach((s, i) => {
+    const hit = el("rect", { x: x(i) - half, y: 0, width: half * 2, height: H, fill: "transparent", class: "hit" }, svg);
+    const show = ev => {
+      if (ev.type === "pointerdown") ev.stopPropagation();
+      hideTips();
+      cross.setAttribute("x1", x(i)); cross.setAttribute("x2", x(i)); cross.setAttribute("visibility", "visible");
+      let h = `<b>${s[0]}</b>（第 ${s[1]} 週）`;
+      series.forEach(se => {
+        if (se.hidden) return;
+        const p = se.pts[i], v = pct(p);
+        const txt = p.n === 0 ? "沒有資料" : `<b>${v}%</b>（${p.n} 題中答對 ${p.a} 題${p.est ? "，估計" : ""}${small(p) ? "，題數少" : ""}）`;
+        h += `<div class="row"><span class="sw" style="background:${se.color}"></span><span>${se.name}：${txt}</span></div>`;
+      });
+      tip.innerHTML = h; tip.style.display = "block";
+      // 手機：說明框放在圖的下方，不蓋住折線
+      if (narrow) { tip.classList.add("below"); return; }
+      const tw = tip.offsetWidth;
+      let left = x(i) + 12; if (left + tw > W) left = x(i) - tw - 12;
+      if (left < 0) left = Math.max(0, Math.min(W - tw, x(i) - tw / 2));
+      tip.style.left = left + "px"; tip.style.top = m.t + "px";
+    };
+    hit.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") show(e); });
+    hit.addEventListener("pointerdown", show);
+  });
+  svg.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") hideTips(); });
+}
+
+function legend(container, items) {
+  const lg = document.createElement("div"); lg.className = "legend"; container.appendChild(lg);
+  items.forEach(it => {
+    const b = document.createElement("button"); b.type = "button";
+    b.setAttribute("aria-pressed", String(!hidden.has(it.name)));
+    b.innerHTML = `<span class="sw" style="background:${it.color}"></span>${it.name}`;
+    b.title = "點一下可以隱藏／顯示這條線";
+    b.onclick = () => { hidden.has(it.name) ? hidden.delete(it.name) : hidden.add(it.name); render(); };
+    lg.appendChild(b);
+  });
+}
+
+function key(container) {
+  const s = (inner) => `<svg width="22" height="12" viewBox="0 0 22 12" aria-hidden="true" style="display:inline;width:22px">${inner}</svg>`;
+  container.insertAdjacentHTML("beforeend", `<div class="key">
+    <span>${s('<circle cx="11" cy="6" r="5" fill="var(--text-secondary)"/>')}網站記下的紀錄</span>
+    <span>${s('<circle cx="11" cy="6" r="4.5" fill="none" stroke="var(--text-secondary)" stroke-width="2"/>')}估計值（9 月初以前）</span>
+    <span>${s('<line x1="1" y1="6" x2="21" y2="6" stroke="var(--text-secondary)" stroke-width="2.5" stroke-dasharray="2 5" stroke-linecap="round"/>')}題數不到 ${MIN_N} 題</span>
+  </div>`);
+}
+
+let tblId = 0;
+function table(container, title, rowsByName) {
+  const det = document.createElement("details"); container.appendChild(det);
+  const id = "tbl" + (++tblId);
+  let h = `<summary>看數字表</summary><div class="tbl" role="region" tabindex="0" aria-labelledby="${id}"><table>` +
+    `<caption id="${id}" style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden">${title}答對率數字表</caption>` +
+    "<thead><tr><th scope='col'>類別<br><small>週次</small></th>" + D.stages.map(s => `<th scope='col'>${s[0].length > 2 ? s[0].slice(0, 2) + "<br>" + s[0].slice(2) : s[0]}<br><small>${s[1]}</small></th>`).join("") + "</tr></thead><tbody>";
+  for (const [name, pts] of rowsByName) {
+    h += `<tr><th scope='row'>${name}</th>` + pts.map(p => p.n ? `<td>${Math.round(100 * p.a / p.n)}%${p.est ? "*" : ""}<br><small>${p.a}/${p.n}</small></td>` : "<td>—</td>").join("") + "</tr>";
+  }
+  det.insertAdjacentHTML("beforeend", h + "</tbody></table></div>");
+}
+
+function render() {
+  hideTips();
+  const tabs = document.getElementById("tabs"); tabs.innerHTML = "";
+  VIEWS.forEach(n => {
+    const b = document.createElement("button"); b.type = "button"; b.textContent = n; b.setAttribute("aria-pressed", String(mode === n));
+    b.onclick = () => { mode = n; hidden.clear(); history.replaceState(null, "", "#" + encodeURIComponent(n)); render(); };
+    tabs.appendChild(b);
+  });
+  const view = document.getElementById("view"); view.innerHTML = "";
+  if (mode !== "兩人對照") {
+    const S = D.students[mode];
+    key(view);
+    const card = document.createElement("div"); card.className = "card"; view.appendChild(card);
+    const items = D.cats.map((c, i) => ({ name: c, label: SHORT[c], color: COLORS[i] }));
+    legend(card, items);
+    lineChart(card, items.map(it => ({ ...it, hidden: hidden.has(it.name), pts: S[it.name] })), { aria: mode + " 五大類答對率折線圖" });
+    const all = S["全部"].map(p => p.n ? Math.round(100 * p.a / p.n) + "%" : "—");
+    card.insertAdjacentHTML("beforeend", `<p class="total">全部題目合計：${D.stages.map((s, i) => s[0] + " " + all[i]).join(" → ")}</p>`);
+    table(card, mode, [...D.cats.map(c => [c, S[c]]), ["全部", S["全部"]]]);
+  } else {
+    key(view);
+    const grid = document.createElement("div"); grid.className = "grid5"; view.appendChild(grid);
+    const items = NAMES.map((n, i) => ({ name: n, color: COLORS[i] }));
+    // 先把六張卡片都放進格子、欄寬定了，再量寬度畫圖（否則第一張會用整列寬度畫）
+    const cards = [...D.cats, "全部"].map(c => {
+      const card = document.createElement("div"); card.className = "card"; grid.appendChild(card);
+      card.insertAdjacentHTML("beforeend", `<h3>${c === "全部" ? "全部題目" : c}</h3>`);
+      legend(card, items);
+      const slot = document.createElement("div"); card.appendChild(slot);
+      table(card, c, NAMES.map(n => [n, D.students[n][c]]));
+      return [c, slot];
+    });
+    cards.forEach(([c, slot]) => lineChart(slot, items.map(it => ({ ...it, hidden: hidden.has(it.name), pts: D.students[it.name][c] })),
+      { aria: c + " 兩人對照折線圖", compact: true }));
+  }
+  document.getElementById("notes").innerHTML = [
+    "每一個點是那個階段的答對率，只算每一題第一次作答；手指點圖上任何一段（電腦用滑鼠移過去），會跳出那一段的題數。",
+    "空心點是估計值：9 月初以前網站是舊版，只記得「這題有沒有答錯過」，所以用它來推，可能比實際低一點。",
+    "虛線和小點表示那一段這類題目不到 " + MIN_N + " 題（例如語文常識前四段只有 2～7 題），錯一題百分比就差很多，參考就好。",
+    "蔡孟成第 1 週的紀錄已經不見了，他的「入門」只算第 2～5 週。",
+    "點上面的類別名稱可以把那條線關掉或打開；「看數字表」裡有每一格的題數（* 是估計值）。"
+  ].map(t => `<li>${t}</li>`).join("");
+}
+
+function fromHash() {
+  const h = decodeURIComponent(location.hash.slice(1));
+  if (VIEWS.includes(h)) { mode = h; hidden.clear(); }
+}
+fromHash();
+render();
+window.addEventListener("hashchange", () => { fromHash(); render(); });
+// 寬度改變才重畫（手機捲動時網址列伸縮只改高度，不重畫）
+let lastW = document.documentElement.clientWidth, rq = 0;
+window.addEventListener("resize", () => {
+  const w = document.documentElement.clientWidth;
+  if (w === lastW) return; lastW = w;
+  cancelAnimationFrame(rq); rq = requestAnimationFrame(render);
+});
+// 點圖以外的地方、或按 Esc，收起說明框
+document.addEventListener("pointerdown", e => { if (!e.target.closest || !e.target.closest(".hit")) hideTips(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") hideTips(); });
+</script>
+</body>
+</html>
