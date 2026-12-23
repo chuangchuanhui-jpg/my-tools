@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>日月潭兩天一夜</title>
+<meta name="claude:search" content="日月潭兩天一夜大眾運輸行程，大字版網頁。依時間列出高鐵、台灣好行、遊湖船與環湖巴士的每一步，每個地點都有地圖按鈕，並附高鐵台中站與日月潭之間的台灣好行6670時刻表。湖水綠配色，也可稱為旅遊行程表或長輩版行程。">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b2427);--ink:light-dark(#10292c,#eef7f5);--lake:light-dark(#0b6b70,#0f4a4f);--soft:light-dark(#dff1ee,#12363a);--link:light-dark(#075a5f,#8fe0da);--sun:light-dark(#c8401c,#ff9a73);--line:light-dark(#b4d3cf,#2d5a5e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:20px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+.w{max-width:900px;margin:auto;padding:0 18px}
+section{padding:36px 0}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(38px,8vw,52px);line-height:1.1;font-weight:900}
+h2{font-size:32px;line-height:1.2;font-weight:900;margin-bottom:6px}
+h3{font-size:24px;line-height:1.35;font-weight:700}
+a{color:var(--link)}
+a:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
+.map{display:inline-flex;align-items:center;min-height:50px;padding:6px 18px;margin:10px 8px 0 0;border:2px solid var(--link);border-radius:10px;font-weight:700;text-decoration:none;background:var(--bg)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap">
+</head><body>
+
+<style>
+header{background:#0b6b70;color:#fff}
+header svg{display:block;width:100%;height:clamp(190px,34vw,320px)}
+header .w{padding-top:22px;padding-bottom:26px}
+header p{font-size:22px;margin-top:8px}
+nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:20px}
+nav a{display:flex;align-items:center;justify-content:center;min-height:62px;background:#fff;color:#07474b;font-size:22px;font-weight:700;text-decoration:none;border-radius:12px;text-align:center}
+@media(min-width:720px){nav{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+<header>
+<svg viewBox="0 0 900 320" preserveAspectRatio="xMidYMid slice" role="img" aria-label="日月潭清晨，遊湖船行駛在群山之間">
+<defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#8fd3d6"/><stop offset="1" stop-color="#ffe3bd"/></linearGradient><linearGradient id="l" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#5fb8b6"/><stop offset="1" stop-color="#0b6b70"/></linearGradient></defs>
+<path fill="url(#s)" d="M0 0h900v200H0z"/><circle cx="610" cy="106" r="40" fill="#f0683c"/>
+<path fill="#8dbfc0" d="M0 150C90 90 150 80 240 128S400 60 500 122s170-50 260-20 100 10 140 28v80H0z"/>
+<path fill="#4d9698" d="M0 180c80-50 170-60 260-14s150-30 250 8 190-60 390-6v50H0z"/>
+<path fill="#1c6a63" d="M0 196c70-46 160-40 220 10H0zM900 180c-90-30-170-10-240 28h240z"/>
+<path fill="url(#l)" d="M0 204h900v116H0z"/>
+<g stroke="#ffd0a8" stroke-width="5" stroke-linecap="round" opacity=".8"><path d="M575 220h72M590 236h42M566 252h88M596 268h32"/></g>
+<path fill="#0a4b50" opacity=".45" d="M236 270h216l-24 12H262z"/>
+<path fill="#fff" d="M222 240h240l-26 32H252z"/><path fill="#c8401c" d="M229 249h226l-7 9H237z"/>
+<path fill="#f3f7f5" d="M262 210h150l14 30H250z"/><path fill="#0b4d59" d="M268 217h28v15h-32zM304 217h28v15h-28zM340 217h28v15h-28zM376 217h31l7 15h-38z"/><path fill="#c8401c" d="M254 203h164v8H254z"/>
+</svg>
+<div class="w"><h1>日月潭兩天一夜</h1>
+<p>2027 年 1 月 1 日（五）到 1 月 2 日（六）<br>高鐵、公車、遊湖船，全程不開車</p>
+<nav aria-label="快速前往"><a href="#day1">第一天</a><a href="#day2">第二天</a><a href="#bus">公車時刻表</a><a href="#help">住宿與電話</a></nav></div>
+</header>
+
+<style>
+.d2{background:var(--soft)}
+ol{list-style:none;margin:20px 0 0;padding:0}
+ol li{display:grid;grid-template-columns:104px minmax(0,1fr);gap:16px;padding:20px 0;border-top:2px solid var(--line)}
+time{font-size:28px;font-weight:900;line-height:1.25;color:var(--link)}
+.key time{color:var(--sun)}
+.tip{margin-top:8px;font-weight:700;color:var(--sun)}
+</style>
+<section id="day1"><div class="w"><h2>第一天：1 月 1 日（五）</h2><p>台南出發，騎車、搭船、逛伊達邵</p>
+<ol>
+<li class="key"><time>06:29</time><div><h3>搭高鐵 802 次，07:23 到台中</h3><p>請提早 20 分鐘到車站。</p><a class="map" href="https://www.google.com/maps/search/?api=1&query=高鐵台南站">高鐵台南站地圖</a></div></li>
+<li class="key"><time>07:45</time><div><h3>搭台灣好行 6670 到日月潭</h3><p>出站後到 1 樓 5 號出口，第 3 月台排隊。約 09:05 到水社。</p><p class="tip">人太多沒搭上，就等約 07:55、08:10 或 08:25 的車。</p><a class="map" href="https://www.google.com/maps/search/?api=1&query=高鐵台中站">高鐵台中站地圖</a></div></li>
+<li><time>09:10</time><div><h3>走到美真館民宿放行李</h3><p>從客運站走約 2 分鐘，由中山路 125 號進出。</p><a class="map" href="https://www.google.com/maps/search/?api=1&query=Meijenhouse日月潭美真館民宿&query_place_id=ChIJM-DaGw7WaDQRPIS0o8tNZm4">美真館民宿地圖</a></div></li>
+<li><time>09:30</time><div><h3>騎自行車到向山遊客中心</h3><p>單程約 3.4 公里，中午前回水社。不騎車的話，可以在水社湖邊散步。</p><a class="map" href="https://www.google.com/maps/search/?api=1&query=向山遊客中心">向山遊客中心地圖</a></div></li>
+<li><time>12:00</time><div><h3>在水社吃午餐</h3><a class="map" href="https://www.google.com/maps/search/?api=1&query=日月潭水社碼頭">水社碼頭地圖</a></div></li>
+<li><time>13:00</time><div><h3>搭遊湖船到玄光寺</h3><p>停留約 1 小時。船票要收好，每次上船都要看票。</p><a class="map" href="https://www.google.com/maps/search/?api=1&query=日月潭玄光寺">玄光寺地圖</a></div></li>
+<li><time>14:30</time><div><h3>搭船到伊達邵</h3><p>逛老街，提早吃晚餐。</p><a class="map" href="https://www.google.com/maps/search/?api=1&query=伊達邵碼頭">伊達邵碼頭地圖</a></div></li>
+<li class="key"><time>18:10</time><div><h3>搭環湖巴士回水社，18:30 到</h3><p>回民宿辦理入住。</p><p class="tip">這是最後一班車，請提早 15 分鐘等車。</p></div></li>
+</ol></div></section>
+
+<section id="day2" class="d2"><div class="w"><h2>第二天：1 月 2 日（六）</h2><p>文武廟、纜車，傍晚回台南</p>
+<ol>
+<li><time>08:30</time><div><h3>吃完早餐，退房、寄放行李</h3><p>到客運站櫃台買環湖巴士一日券，每人 80 元。</p></div></li>
+<li><time>09:00</time><div><h3>搭環湖巴士到文武廟</h3><p>約 6 分鐘就到。</p><a class="map" href="https://www.google.com/maps/search/?api=1&query=日月潭文武廟">文武廟地圖</a></div></li>
+<li><time>09:56</time><div><h3>搭環湖巴士到伊達邵，10:09 到</h3><p>這班車不停纜車站，下車後走過去。</p></div></li>
+<li><time>10:15</time><div><h3>搭日月潭纜車來回</h3><p>假日 10:00 開始，連假可能要排隊。</p><a class="map" href="https://www.google.com/maps/search/?api=1&query=日月潭纜車站">日月潭纜車站地圖</a></div></li>
+<li><time>12:00</time><div><h3>在伊達邵吃午餐、散步</h3></div></li>
+<li><time>15:00</time><div><h3>搭環湖巴士回水社，15:20 到</h3><p>回民宿拿行李，16:10 前到客運站排隊。</p><p class="tip">萬一錯過，下一班是 15:50。</p></div></li>
+<li class="key"><time>16:40</time><div><h3>搭台灣好行 6670 到高鐵台中站</h3><p>約 18:05 到。</p><p class="tip">沒搭上就搭 17:10 的車，約 18:50 到。再晚就可能趕不上高鐵。</p></div></li>
+<li class="key"><time>19:25</time><div><h3>搭高鐵 673 次，20:06 到台南</h3><a class="map" href="https://www.google.com/maps/search/?api=1&query=高鐵台中站">高鐵台中站地圖</a></div></li>
+</ol></div></section>
+
+<style>
+table{width:100%;border-collapse:collapse;margin:14px 0 34px;font-variant-numeric:tabular-nums}
+th{background:var(--lake);color:#fff;text-align:left;font-size:18px;padding:10px 8px}
+td{padding:11px 8px;border-bottom:1px solid var(--line);font-size:22px;font-weight:700}
+td:last-child{font-size:18px;font-weight:400}
+tr.me td{background:var(--sun);color:light-dark(#fff,#1c0d06)}
+tr.me td:last-child{font-weight:700}
+#bus h3{margin-top:22px}
+</style>
+<section id="bus"><div class="w"><h2>台灣好行 6670 時刻表</h2>
+<p>高鐵台中站與日月潭（水社）之間。橘紅色是我們要搭的車。</p>
+<h3>去程：1 月 1 日（五）</h3><table><thead><tr><th>高鐵台中站開</th><th>到日月潭</th><th>說明</th></tr></thead><tbody id="go"><tr class="me"><td>07:45</td><td>09:05</td><td>直達，我們搭這班</td></tr><tr><td>07:55</td><td>09:15</td><td>直達</td></tr><tr><td>08:10</td><td>09:40</td><td>經埔里、九族</td></tr><tr><td>08:25</td><td>09:40</td><td>小巴，座位少</td></tr><tr><td>08:40</td><td>10:05</td><td>經埔里</td></tr><tr><td>08:45</td><td>10:05</td><td>直達</td></tr><tr><td>09:10</td><td>10:40</td><td>經埔里、九族</td></tr><tr><td>09:45</td><td>11:05</td><td>直達</td></tr><tr><td>09:50</td><td>11:05</td><td>小巴，座位少</td></tr><tr><td>10:10</td><td>11:40</td><td>經埔里、九族</td></tr><tr><td>10:45</td><td>12:05</td><td>直達</td></tr><tr><td>11:10</td><td>12:30</td><td>經埔里</td></tr><tr><td>11:45</td><td>13:05</td><td>直達</td></tr><tr><td>12:10</td><td>13:30</td><td>經埔里</td></tr><tr><td>12:45</td><td>14:05</td><td>直達</td></tr><tr><td>13:00</td><td>14:15</td><td>小巴，座位少</td></tr><tr><td>13:10</td><td>14:30</td><td>經埔里</td></tr><tr><td>13:45</td><td>15:05</td><td>直達</td></tr><tr><td>14:10</td><td>15:30</td><td>經埔里</td></tr><tr><td>14:45</td><td>16:05</td><td>直達</td></tr><tr><td>15:10</td><td>16:30</td><td>經埔里</td></tr><tr><td>15:45</td><td>17:05</td><td>直達</td></tr><tr><td>15:50</td><td>17:05</td><td>小巴，座位少</td></tr><tr><td>16:10</td><td>17:40</td><td>經埔里、九族</td></tr><tr><td>16:45</td><td>18:05</td><td>直達</td></tr><tr><td>17:10</td><td>18:30</td><td>經埔里</td></tr><tr><td>18:10</td><td>19:30</td><td>經埔里</td></tr><tr><td>19:10</td><td>20:30</td><td>經埔里</td></tr><tr><td>20:10</td><td>21:30</td><td>經埔里</td></tr></tbody></table>
+<h3>回程：1 月 2 日（六）</h3><table><thead><tr><th>日月潭開</th><th>到高鐵台中站</th><th>說明</th></tr></thead><tbody id="back"><tr><td>06:50</td><td>08:00</td><td>小巴，座位少</td></tr><tr><td>07:25</td><td>08:50</td><td>經埔里</td></tr><tr><td>08:25</td><td>09:50</td><td>經埔里</td></tr><tr><td>09:10</td><td>10:50</td><td>經埔里、九族</td></tr><tr><td>09:40</td><td>11:00</td><td>直達</td></tr><tr><td>10:00</td><td>11:20</td><td>直達</td></tr><tr><td>10:10</td><td>11:20</td><td>小巴，座位少</td></tr><tr><td>10:25</td><td>11:50</td><td>經埔里</td></tr><tr><td>10:40</td><td>12:00</td><td>直達</td></tr><tr><td>10:50</td><td>現場確認</td><td>繞中台禪寺</td></tr><tr><td>11:00</td><td>12:20</td><td>直達</td></tr><tr><td>11:25</td><td>12:50</td><td>經埔里</td></tr><tr><td>11:40</td><td>13:00</td><td>直達</td></tr><tr><td>12:20</td><td>13:30</td><td>小巴，座位少</td></tr><tr><td>12:25</td><td>13:50</td><td>經埔里</td></tr><tr><td>12:40</td><td>14:00</td><td>直達</td></tr><tr><td>13:25</td><td>14:50</td><td>經埔里</td></tr><tr><td>13:40</td><td>15:00</td><td>直達</td></tr><tr><td>14:00</td><td>15:25</td><td>經埔里</td></tr><tr><td>14:25</td><td>15:50</td><td>經埔里</td></tr><tr><td>15:10</td><td>16:50</td><td>經埔里、九族</td></tr><tr><td>15:40</td><td>17:05</td><td>直達</td></tr><tr><td>16:10</td><td>17:50</td><td>經埔里、九族</td></tr><tr><td>16:30</td><td>17:40</td><td>小巴，座位少</td></tr><tr class="me"><td>16:40</td><td>18:05</td><td>直達，我們搭這班</td></tr><tr><td>17:00</td><td>現場確認</td><td>繞中台禪寺</td></tr><tr><td>17:10</td><td>18:50</td><td>經埔里、九族</td></tr><tr><td>17:40</td><td>19:05</td><td>直達</td></tr><tr><td>18:25</td><td>19:50</td><td>經埔里</td></tr><tr><td>19:25</td><td>20:50</td><td>末班車，經埔里</td></tr></tbody></table>
+<p>班次依公路客運資訊網 2027 年 1 月 2 日的查詢結果。高鐵台中站的開車時間和到站時間是整理或推算的，都是大約時間，連假可能塞車。實際時間請看現場站牌。</p>
+<a class="map" href="https://www.taiwantrip.com.tw/Frontend/Bustime/TimeTable/R0005">台灣好行官方時刻表</a></div></section>
+
+<style>
+dl{margin:18px 0 0}dl div{padding:16px 0;border-top:2px solid var(--line)}dt{font-weight:700}dd{margin:0}
+dd a.t{font-size:32px;font-weight:900;text-decoration:none;display:inline-block;min-height:50px}
+#help ul{padding-left:1.2em;margin:14px 0 0}#help li{margin-bottom:12px}
+#help h2+dl{margin-bottom:34px}
+</style>
+<section id="help" class="d2"><div class="w"><h2>住宿與電話</h2>
+<dl>
+<div><dt>美真館民宿（15:00 後入住，11:00 前退房）</dt><dd><a class="t" href="tel:+886492856511">049-2856511</a><br>南投縣魚池鄉中山路 125 號</dd></div>
+<div><dt>南投客運（問公車）</dt><dd><a class="t" href="tel:+886492984031">049-2984031</a></dd></div>
+<div><dt>日月潭風景區管理處</dt><dd><a class="t" href="tel:+886492855668">049-2855668</a></dd></div>
+<div><dt>緊急救護</dt><dd><a class="t" href="tel:119">119</a></dd></div>
+</dl>
+<h2>出門前記得</h2>
+<ul>
+<li>帶身分證。65 歲以上搭公車可買半票，纜車有優待票 330 元。</li>
+<li>帶悠遊卡或一卡通，上下車都要刷。高鐵台中站到日月潭，刷卡 146 元，付現 166 元且不找零。</li>
+<li>遊湖船全票 300 元，纜車來回全票 420 元。</li>
+<li>連假期間 6670 不能預約，要現場排隊。</li>
+<li>1 月 1 日到 3 日，每天 09:00 到 17:00，水社和伊達邵商圈有車輛管制。</li>
+<li>纜車遇到保養或天氣不好會停開，出門前先確認。</li>
+</ul></div></section>
+
+
+</body></html>
