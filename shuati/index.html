@@ -13,7 +13,7 @@
   --line:#e6ebf2; --accent:#3d7dfb; --accent-ink:#fff;
   --ok:#0f9d6a; --ok-bg:#e2f7ee; --bad:#e0453f; --bad-bg:#fdecea;
   --chip:#eef2f8; --gold:#f2b01e;
-  --w1:#3d7dfb; --w2:#7c5cff; --w3:#0fae7e; --w4:#f5871f; --w5:#ec5f86; --w6:#e0a800;
+  --w1:#3d7dfb; --w2:#7c5cff; --w3:#0fae7e; --w4:#f5871f; --w5:#ec5f86; --w6:#e0a800; --w7:#087a8e;
   --shadow:0 2px 10px rgba(24,40,72,.07), 0 12px 32px rgba(24,40,72,.06);
 }
 @media (prefers-color-scheme: dark){
@@ -22,7 +22,7 @@
     --line:#2e3745; --accent:#6ba4ff; --accent-ink:#0d1219;
     --ok:#45c99b; --ok-bg:#12312663; --bad:#f47b74; --bad-bg:#3b201e63;
     --chip:#28313d; --gold:#f0bc48;
-    --w1:#6ba4ff; --w2:#a08cff; --w3:#3fcfa1; --w4:#ffa54d; --w5:#ff85a6; --w6:#f2c53d;
+    --w1:#6ba4ff; --w2:#a08cff; --w3:#3fcfa1; --w4:#ffa54d; --w5:#ff85a6; --w6:#f2c53d; --w7:#4cc8de;
     --shadow:0 2px 10px rgba(0,0,0,.3), 0 12px 32px rgba(0,0,0,.22);
   }
 }
@@ -425,9 +425,9 @@ const MISS_OUT = 2;
 // （重做多半答對），正確率會憑空變好。改成只砍重做、首答一律保留，見 trimLog()。
 const LOG_MAX = 12000;
 // 顏色照「難度階段」給（入門→挑戰四段），不是照週——20 週用 20 個顏色會變花。
-const PCOLOR = {"入門":"var(--w3)", "基礎":"var(--w1)", "進階":"var(--w4)", "挑戰":"var(--w5)", "錯題重練":"var(--w2)", "模擬考":"var(--w6)"};
+const PCOLOR = {"入門":"var(--w3)", "基礎":"var(--w1)", "進階":"var(--w4)", "挑戰":"var(--w5)", "錯題重練":"var(--w2)", "模擬考":"var(--w6)", "新題模擬":"var(--w7)"};
 // ⚠️ 地圖只畫列在這裡的階段。新增階段（例：2026-10-03 的錯題重練週、2026-11-26 的模擬考週）忘了加，那幾週就整排不見
-const PHASE_ORDER = ["入門","基礎","進階","挑戰","錯題重練","模擬考"];
+const PHASE_ORDER = ["入門","基礎","進階","挑戰","錯題重練","模擬考","新題模擬"];   // 新題模擬＝2026-12-31 第 38～41 週
 
 let DB = null, IDX = null, ST = null, RUN = null;
 let TEACH = null;               // 老師頁正在看的資料（預設是本機的 ST）
@@ -1303,12 +1303,14 @@ function ringSVG(pct){
 }
 // 地圖下方說明特殊週；哪一類沒有就不寫（不能出現「第 undefined 週」）
 function specialNote(special){
-  const exam = special.filter(w => !["錯題重練","模擬考"].includes(WINFO(w).phase));
+  const exam = special.filter(w => !["錯題重練","模擬考","新題模擬"].includes(WINFO(w).phase));
   const redo = special.filter(w => WINFO(w).phase === "錯題重練");
   const mock = special.filter(w => WINFO(w).phase === "模擬考");    // 2026-11-26 桃連區模擬考 106～111
+  const fresh = special.filter(w => WINFO(w).phase === "新題模擬");  // 2026-12-31 115 桃連模擬考＋題庫新題
   return (exam.length ? `第 ${exam.join("、")} 週是第一次複習考（原題與變化題）。` : "") +
          (redo.length ? `第 ${redo[0]}～${redo[redo.length-1]} 週是錯題重練（前面錯過的題再做一次）。` : "") +
-         (mock.length ? `第 ${mock[0]}～${mock[mock.length-1]} 週是桃連區模擬考歷屆試題。` : "");
+         (mock.length ? `第 ${mock[0]}～${mock[mock.length-1]} 週是桃連區模擬考歷屆試題。` : "") +
+         (fresh.length ? `第 ${fresh[0]}～${fresh[fresh.length-1]} 週是 115 學年桃連區模擬考與題庫新題。` : "");
 }
 function renderHome(){
   if(PENDING_ROWS && RESTORE_OK_SCREENS.includes(SCREEN)){
